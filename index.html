@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GRS — Global Risk Stack · Capital Allocation Matrix · Q1 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+:root{
+  /* Proper Picnic / GRS brand */
+  --navy:#1A2B4A;--navy-2:#0d1e35;
+  --teal:#0F766E;
+  --gold:#D97706;--gold-lt:#FEF3C7;
+  --linen:#F8F5F0;--linen-2:#F1EDE6;
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  /* Status signals (unchanged semantics) */
+  --green:#166534;--gbg:#DCFCE7;--gbd:#86EFAC;
+  --amber:#92400E;--abg:#FEF3C7;--abd:#FCD34D;
+  --red:#991B1B;--rbg:#FEE2E2;--rbd:#FCA5A5;
+  --mix:#7C2D12;--mbg:#FEF0E6;--mbd:#FDBA74;
+  --blue:#1E40AF;--bbg:#DBEAFE;--bbd:#93C5FD;
+  /* GRS layer colours */
+  --l1:#B91C1C;--l1bg:#FEE2E2;  /* Regulatory — Signal Red */
+  --l2:#B45309;--l2bg:#FEF3C7;  /* Fiscal — Burnt Amber   */
+  --l3:#0F766E;--l3bg:#CCECE9;  /* Geopolitical — Meadow Teal */
+  --l4:#1E40AF;--l4bg:#DBEAFE;  /* Capital — Deep Blue    */
+  /* Neutral greys mapped to linen family */
+  --g50:#F8F5F0;--g100:#F1EDE6;--g200:#E2DDD6;
+  --g400:#A8A79F;--g500:#64748B;--g600:#475569;--g700:#334155;--g800:#1A2B4A;
+  --r:8px;--rl:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--linen);color:var(--g800);font-size:13px;line-height:1.5;min-height:100vh}
+.hdr{background:var(--navy-2);color:#fff;padding:1.5rem 2rem 1.25rem;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+.hdr-inner{max-width:1360px;margin:0 auto}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:1rem}
+.hdr-eye{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(248,245,240,.38);text-transform:uppercase;margin-bottom:6px}
+.hdr-title{font-family:var(--mono);font-size:20px;font-weight:500;color:#F8F5F0;letter-spacing:.04em;display:flex;align-items:baseline;gap:4px}
+.hdr-sub{font-family:var(--serif);font-size:14px;font-style:italic;color:rgba(248,245,240,.5);margin-top:6px}
+.hdr-meta{font-family:var(--mono);font-size:10px;color:rgba(248,245,240,.35);text-align:right;line-height:1.8}
+.layer-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:.5rem}
+.layer-badge{font-size:11px;font-weight:500;padding:4px 12px;border-radius:5px;border:1px solid rgba(248,245,240,.15);background:rgba(248,245,240,.06);color:rgba(248,245,240,.7);font-family:var(--mono);letter-spacing:.04em}
+.main{max-width:1360px;margin:0 auto;padding:1.5rem 2rem 3rem}
+.tab-bar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:1.5rem;border-bottom:1px solid var(--g200);padding-bottom:0}
+.tab{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:9px 16px;border-radius:var(--r) var(--r) 0 0;border:1px solid transparent;color:var(--g500);cursor:pointer;transition:all .15s;margin-bottom:-1px;background:transparent}
+.tab:hover{color:var(--navy);background:var(--linen-2)}
+.tab.on{border-color:var(--g200);border-bottom-color:var(--linen);background:var(--linen);color:var(--navy);font-weight:600}
+.tab-panel{display:none}.tab-panel.on{display:block}
+.sec-head{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.875rem}
+.ctrl-bar{background:var(--linen-2);border:1px solid var(--g200);border-radius:var(--rl);padding:.875rem 1.25rem;margin-bottom:1.25rem}
+.ctrl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:.5rem}
+.ctrl-row:last-child{margin-bottom:0}
+.ctrl-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--g400);text-transform:uppercase;white-space:nowrap;min-width:80px}
+.pills{display:flex;gap:5px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:500;padding:4px 11px;border-radius:20px;border:1px solid var(--g200);background:var(--g50);color:var(--g500);cursor:pointer;transition:all .15s;user-select:none}
+.pill:hover{border-color:var(--g400);color:var(--g700)}
+.pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sig{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.sg{background:var(--gbg);color:var(--green);border:1px solid var(--gbd)}
+.sa{background:var(--abg);color:var(--amber);border:1px solid var(--abd)}
+.sr{background:var(--rbg);color:var(--red);border:1px solid var(--rbd)}
+.sm{background:var(--mbg);color:var(--mix);border:1px solid var(--mbd)}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dg{background:#22C55E}.da{background:#F59E0B}.dr{background:#EF4444}.dm{background:#F97316}
+.table-wrap{background:#fff;border:1px solid var(--g200);border-radius:var(--rl);overflow:hidden;margin-bottom:1.5rem;box-shadow:0 1px 3px rgba(26,43,74,.06)}
+.t-scroll{overflow-x:auto}
+table.gt{width:100%;border-collapse:collapse;min-width:760px}
+table.gt thead tr{background:var(--navy)}
+table.gt th{font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);padding:10px 12px;text-align:center;white-space:nowrap}
+table.gt th:first-child{text-align:left}
+table.gt td{padding:9px 12px;border-bottom:1px solid var(--g100);text-align:center;vertical-align:middle;font-size:11px}
+table.gt td:first-child{text-align:left;font-weight:600;color:var(--g800)}
+table.gt tr:last-child td{border-bottom:none}
+table.gt tr:hover td{background:var(--linen)}
+.rsub{font-family:var(--mono);font-size:10px;color:var(--g400);font-weight:400;display:block;margin-top:2px}
+.pc{font-size:11px;color:var(--g600);text-align:left!important;font-weight:400!important;line-height:1.4}
+.exec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem;margin-bottom:1.5rem}
+.exec-card{background:#fff;border:1px solid var(--g200);border-radius:var(--rl);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.ec-head{padding:.75rem 1rem;display:flex;align-items:center;justify-content:space-between}
+.ec-g .ec-head{background:var(--gbg);border-bottom:1px solid var(--gbd)}
+.ec-a .ec-head{background:var(--abg);border-bottom:1px solid var(--abd)}
+.ec-r .ec-head{background:var(--rbg);border-bottom:1px solid var(--rbd)}
+.ec-m .ec-head{background:var(--mbg);border-bottom:1px solid var(--mbd)}
+.ec-head h3{font-size:11px;font-weight:600}
+.ec-g .ec-head h3{color:var(--green)}.ec-a .ec-head h3{color:var(--amber)}.ec-r .ec-head h3{color:var(--red)}.ec-m .ec-head h3{color:var(--mix)}
+.ec-body{padding:.875rem 1rem}
+.ec-rname{font-size:12px;font-weight:600;color:var(--g800);margin-bottom:4px}
+.ec-note{font-size:11px;color:var(--g500);line-height:1.45}
+.ec-posture{font-size:11px;font-weight:500;color:var(--navy);padding:.5rem .75rem;background:var(--linen-2);border-left:3px solid var(--gold);border-radius:0 var(--r) var(--r) 0;margin-top:.625rem}
+.net-g{color:var(--green);font-weight:500}.net-a{color:var(--amber);font-weight:500}.net-r{color:var(--red);font-weight:500}
+.zone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.5rem}
+.zone-card{border-radius:var(--r);padding:.875rem 1rem;border:1px solid}
+.zg{background:var(--gbg);border-color:var(--gbd)}.za{background:var(--abg);border-color:var(--abd)}
+.zm{background:var(--mbg);border-color:var(--mbd)}.zr{background:var(--rbg);border-color:var(--rbd)}
+.z-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;font-weight:500}
+.zg .z-lbl{color:var(--green)}.za .z-lbl{color:var(--amber)}.zm .z-lbl{color:var(--mix)}.zr .z-lbl{color:var(--red)}
+.z-text{font-size:11px;color:var(--g700);line-height:1.45}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem;margin-bottom:1.5rem}
+.tech-card{background:#fff;border:1px solid var(--g200);border-radius:var(--rl);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.tech-head{background:var(--navy-2);padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold)}
+.tech-head h3{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.tech-head .num{font-family:var(--mono);font-size:18px;font-weight:500;color:rgba(255,255,255,.25)}
+.tech-body{padding:.875rem 1.25rem}
+.t-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:.625rem;font-size:11px}
+.t-row:last-child{margin-bottom:0}
+.t-lbl{font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--g400);white-space:nowrap;min-width:72px;padding-top:2px}
+.t-val{color:var(--g600);line-height:1.5}
+.t-impl{font-size:11px;font-style:italic;color:var(--navy);padding:.625rem .875rem;background:var(--linen-2);border-left:3px solid var(--gold);border-radius:0 var(--r) var(--r) 0;margin-top:.75rem;line-height:1.5}
+.seq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem;margin-bottom:1.5rem}
+.seq-card{background:#fff;border:1px solid var(--g200);border-radius:var(--rl);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.seq-head{padding:.75rem 1.25rem;border-bottom:1px solid var(--g200)}
+.seq-head h3{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.seq-head p{font-family:var(--mono);font-size:10px;color:var(--g400)}
+.seq-body{padding:.875rem 1.25rem}
+.seq-item{font-size:11px;color:var(--g600);padding:4px 0 4px 14px;position:relative;line-height:1.5;border-bottom:.5px solid var(--g100)}
+.seq-item:last-child{border-bottom:none}
+.seq-item::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:10px;top:5px}
+.gr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin-bottom:1.5rem}
+.gr-card{background:#fff;border:1px solid var(--g200);border-radius:var(--r);padding:.875rem 1rem;border-top:3px solid var(--gold);box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.gr-num{font-family:var(--mono);font-size:18px;font-weight:500;color:var(--gold);margin-bottom:4px}
+.gr-title{font-size:11px;font-weight:600;color:var(--g800);margin-bottom:4px}
+.gr-text{font-size:11px;color:var(--g500);line-height:1.45}
+.trig-list{display:flex;flex-direction:column;gap:.625rem;margin-bottom:1.5rem}
+.trig-item{background:#fff;border:1px solid var(--g200);border-left:3px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:.875rem 1.25rem;display:flex;align-items:flex-start;gap:12px;box-shadow:0 1px 2px rgba(26,43,74,.04)}
+.trig-icon{flex-shrink:0;font-size:16px;margin-top:1px}
+.trig-content h4{font-size:12px;font-weight:600;color:var(--g800);margin-bottom:3px}
+.trig-content p{font-size:11px;color:var(--g500);line-height:1.5}
+.dash-footer{background:var(--navy-2);color:rgba(248,245,240,.35);font-family:var(--mono);font-size:10px;text-align:center;padding:1rem 2rem;letter-spacing:.05em;border-top:2px solid var(--gold)}
+@media(max-width:1000px){.exec-grid,.tech-grid,.zone-grid,.seq-grid,.gr-grid{grid-template-columns:1fr 1fr}.main{padding:1rem}.hdr{padding:1.25rem 1rem}}
+@media(max-width:640px){.exec-grid,.tech-grid,.zone-grid,.seq-grid,.gr-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hdr"><div class="hdr-inner">
+  <!-- Decorative compass rings -->
+  <div style="position:absolute;top:-60px;right:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(217,119,6,.1);pointer-events:none;"></div>
+  <div style="position:absolute;top:-30px;right:-30px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(217,119,6,.14);pointer-events:none;"></div>
+  <div style="position:absolute;top:0;right:0;width:100px;height:100px;border-radius:50%;border:1px solid rgba(217,119,6,.18);pointer-events:none;"></div>
+  <div style="position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--gold);margin:28px 28px 0 0;"></div>
+  <div class="hdr-top">
+    <div>
+      <div class="hdr-eye">Proper Picnic &nbsp;·&nbsp; Strategic Intelligence &nbsp;·&nbsp; Capstone Layer</div>
+      <div class="hdr-title">
+        <span style="font-size:26px;font-weight:500;letter-spacing:.08em;">GRS</span>
+        <span style="color:var(--gold);font-size:18px;margin:0 4px;font-weight:400;">—</span>
+        <span style="font-family:var(--serif);font-size:22px;font-weight:600;font-style:italic;letter-spacing:0;color:rgba(248,245,240,.75);">Global Risk Stack</span>
+      </div>
+      <div class="hdr-sub">Know where you stand before you move.</div>
+      <div style="width:24px;height:1.5px;background:var(--gold);margin-top:8px;"></div>
+    </div>
+    <div class="hdr-meta">
+      Q1 2026 &nbsp;·&nbsp; March 2026<br>
+      Capital Allocation Matrix<br>
+      Internal Executive &nbsp;·&nbsp; Proprietary &amp; Confidential
+    </div>
+  </div>
+  <div class="layer-badges">
+    <span class="layer-badge" style="border-color:rgba(185,28,28,.3);background:rgba(185,28,28,.1);color:#FCA5A5;">Layer 1 &nbsp;·&nbsp; Regulatory &amp; Policy</span>
+    <span class="layer-badge" style="border-color:rgba(180,83,9,.3);background:rgba(180,83,9,.1);color:#FCD34D;">Layer 2 &nbsp;·&nbsp; Fiscal &amp; Socio-Economic</span>
+    <span class="layer-badge" style="border-color:rgba(15,118,110,.3);background:rgba(15,118,110,.1);color:#6EE7B7;">Layer 3 &nbsp;·&nbsp; Geopolitical</span>
+    <span class="layer-badge" style="border-color:rgba(30,64,175,.3);background:rgba(30,64,175,.1);color:#93C5FD;">Layer 4 &nbsp;·&nbsp; Capital Allocation</span>
+  </div>
+</div></div>
+
+<div class="main">
+  <div class="tab-bar">
+    <div class="tab on" data-tab="stack">Integrated Risk Stack</div>
+    <div class="tab" data-tab="cross">Cross-Layer Signals</div>
+    <div class="tab" data-tab="tech">Technology Overlay</div>
+    <div class="tab" data-tab="capital">Capital Allocation</div>
+    <div class="tab" data-tab="triggers">Board Triggers</div>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel on" id="tab-stack">
+    <div class="ctrl-bar">
+      <div class="ctrl-row"><span class="ctrl-lbl">Region</span><div class="pills" id="rF">
+        <div class="pill on" data-val="all">All</div><div class="pill" data-val="na">North America</div>
+        <div class="pill" data-val="eu">Europe</div><div class="pill" data-val="cn">China</div>
+        <div class="pill" data-val="aa">APAC Advanced</div><div class="pill" data-val="ae">APAC Emerging</div>
+        <div class="pill" data-val="me">Middle East</div><div class="pill" data-val="lac">Latin America</div>
+        <div class="pill" data-val="af">Africa</div>
+      </div></div>
+      <div class="ctrl-row"><span class="ctrl-lbl">Composite</span><div class="pills" id="cF">
+        <div class="pill on" data-val="all">All</div><div class="pill" data-val="green">🟢 Acceleration</div>
+        <div class="pill" data-val="amber">🟡 Managed</div><div class="pill" data-val="mixed">🟡🔴 Elevated</div>
+        <div class="pill" data-val="red">🔴 Defensive</div>
+      </div></div>
+    </div>
+    <div class="sec-head">Three-layer integrated composite — hover rows for context notes</div>
+    <div class="table-wrap"><div class="t-scroll"><table class="gt">
+      <thead><tr>
+        <th style="text-align:left;min-width:150px">Region</th>
+        <th>Layer 1<br>Geopolitical</th><th>Layer 2<br>Fiscal / Socio-Econ</th>
+        <th>Layer 3<br>Regulatory</th><th>Composite</th>
+        <th style="text-align:left;min-width:190px">Strategic posture</th>
+      </tr></thead>
+      <tbody id="sTbody"></tbody>
+    </table></div></div>
+    <div class="sec-head">Regional posture cards</div>
+    <div class="exec-grid" id="eCd"></div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="tab-panel" id="tab-cross">
+    <div class="sec-head">Cross-layer global pressure points — Q1 2026</div>
+    <div class="table-wrap"><div class="t-scroll"><table class="gt">
+      <thead><tr>
+        <th style="text-align:left;min-width:180px">Signal</th>
+        <th>Layer 1 Geo</th><th>Layer 2 Fiscal</th><th>Layer 3 Reg</th>
+        <th style="text-align:left;min-width:280px">Net effect</th>
+      </tr></thead>
+      <tbody id="clTbody"></tbody>
+    </table></div></div>
+    <div class="sec-head" style="margin-top:.5rem">Composite risk interpretation framework</div>
+    <div class="zone-grid">
+      <div class="zone-card zg"><div class="z-lbl">🟢🟢🟢 Acceleration zone</div><div class="z-text">All three layers stable. <strong>Accelerate deployment.</strong> High capex approved. Full technology portfolio eligible.</div></div>
+      <div class="zone-card za"><div class="z-lbl">🟢🟡🟡 Managed expansion</div><div class="z-text">One layer stable, two monitored. <strong>Stage-gate funding.</strong> Milestone releases. Partnership-led preferred.</div></div>
+      <div class="zone-card zm"><div class="z-lbl">🟡🔴🔴 Elevated risk</div><div class="z-text">One or more layers in stress. <strong>Selective engagement.</strong> JV structures. No fixed infrastructure.</div></div>
+      <div class="zone-card zr"><div class="z-lbl">🔴🔴🔴 Defensive zone</div><div class="z-text">All layers in stress. <strong>Preserve liquidity.</strong> Protect IP. Compliance maintenance only.</div></div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="tab-tech">
+    <div class="ctrl-bar"><div class="ctrl-row"><span class="ctrl-lbl">Tech lens</span><div class="pills" id="tF">
+      <div class="pill on" data-val="all">All</div><div class="pill" data-val="rf">LEO RF</div>
+      <div class="pill" data-val="fso">Optical / FSO</div><div class="pill" data-val="hybrid">Hybrid</div>
+      <div class="pill" data-val="ai">AI overlay</div><div class="pill" data-val="quantum">Quantum overlay</div>
+    </div></div></div>
+    <div class="sec-head">Deployment guidance by composite risk zone</div>
+    <div class="table-wrap"><div class="t-scroll"><table class="gt">
+      <thead><tr><th style="text-align:left">Composite zone</th>
+        <th id="hRF">LEO RF</th><th id="hFSO">Optical / FSO</th><th id="hHyb">Hybrid</th>
+        <th id="hAI">AI overlay</th><th id="hQ">Quantum overlay</th>
+      </tr></thead>
+      <tbody id="tTbody"></tbody>
+    </table></div></div>
+    <div class="sec-head" style="margin-top:.5rem">Technology lens profiles</div>
+    <div class="tech-grid" id="tCd"></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="tab-capital">
+    <div class="sec-head">Capital allocation decision matrix</div>
+    <div class="table-wrap"><div class="t-scroll"><table class="gt">
+      <thead><tr>
+        <th style="text-align:left">Region</th><th>Composite</th>
+        <th>LEO RF</th><th>Optical / FSO</th><th>Hybrid</th><th>AI</th><th>Quantum</th>
+        <th style="text-align:left;min-width:190px">Capital strategy</th>
+      </tr></thead>
+      <tbody id="capTbody"></tbody>
+    </table></div></div>
+    <div class="sec-head" style="margin-top:.5rem">3-year capital sequencing logic</div>
+    <div class="seq-grid" id="seqGd"></div>
+    <div class="sec-head" style="margin-top:.5rem">Capital allocation guardrails</div>
+    <div class="gr-grid" id="grGd"></div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="tab-triggers">
+    <div class="sec-head">Board-level decision triggers — activate ad hoc review on any of these events</div>
+    <div class="trig-list" id="trigList"></div>
+  </div>
+</div>
+
+<div class="dash-footer">GRS &nbsp;—&nbsp; Global Risk Stack &nbsp;·&nbsp; Capital Allocation Matrix &nbsp;·&nbsp; Q1 2026 &nbsp;·&nbsp; Internal Executive &nbsp;·&nbsp; Proprietary &amp; Confidential &nbsp;·&nbsp; by Proper Picnic &nbsp;·&nbsp; ProperPicnic.com</div>
+
+<script>
+const SM={green:['dg','sg','🟢 Stable'],amber:['da','sa','🟡 Monitor'],red:['dr','sr','🔴 Risk'],mixed:['dm','sm','🟡🔴 Mixed']};
+const CM={green:'🟢 Acceleration',amber:'🟡 Managed',red:'🔴 Defensive',mixed:'🟡🔴 Elevated'};
+const s=k=>{const[dc,sc,l]=SM[k]||SM.amber;return`<span class="sig ${sc}"><span class="dot ${dc}"></span>${l}</span>`;};
+const cs=k=>{const[dc,sc]=SM[k]||SM.amber;return`<span class="sig ${sc}" style="font-size:12px;padding:4px 10px"><span class="dot ${dc}"></span>${CM[k]||k}</span>`;};
+
+const REG=[
+  {id:'na', l:'North America',   sub:'US & Canada',         g:'amber',f:'amber',r:'amber',c:'amber',
+   p:'Compliance-forward growth; government alignment critical.',
+   n:'US principal source of systemic disruption (Eurasia Group 2026). Section 301 (16 countries Mar 2026), USMCA renegotiation Jul 2026. Strong capital markets, defense procurement tailwind.'},
+  {id:'eu', l:'Europe (EU/UK)',  sub:'EU & UK',              g:'amber',f:'mixed', r:'amber',c:'amber',
+   p:'Standards-first entry; longer sales cycles with high retention.',
+   n:'IRIS² satellite production begins 2026. EU AI Act, DMA, CRA all in implementation. Defense spending +12.6% 2025. All NATO members at 2%+ for first time.'},
+  {id:'cn', l:'China',          sub:'PRC',                  g:'red',  f:'red',  r:'red',  c:'red',
+   p:'Highly selective engagement; exposure control only.',
+   n:'🔴 all three layers. WRC-27 Shanghai 2027 — China\'s spectrum governance positions shape global outcomes for a decade. Nov–Dec 2026 tariff exclusion expiry is binary risk event.'},
+  {id:'aa', l:'APAC — Advanced',sub:'SG · JP · AU · KR',   g:'green',f:'green',r:'green',c:'green',
+   p:'HQ, pilot, and regional hub priority — only acceleration zone in Q1 2026.',
+   n:'NSAS Singapore launches April 1, 2026. Only region with full composite green. AUKUS procurement pipeline. Immediate engagement trigger.'},
+  {id:'ae', l:'APAC — Emerging',sub:'India · SEA · Pacific', g:'amber',f:'amber',r:'amber',c:'amber',
+   p:'Partnership-led expansion; risk-tiered deployment.',
+   n:'India 6.3–6.5% GDP growth. SEA supply chain diversification beneficiary. DFI co-investment appropriate for infrastructure deployment.'},
+  {id:'me', l:'Middle East (GCC)',sub:'GCC-led',             g:'mixed',f:'green',r:'amber',c:'mixed',
+   p:'Capital-aligned projects; security-aware planning.',
+   n:'March 2026 Iran crisis elevated risk. Maritime Security Belt 2026 (Russia-China-Iran in Hormuz). High capital availability, state-centric procurement.'},
+  {id:'lac',l:'Latin America',   sub:'LAC',                  g:'mixed',f:'mixed', r:'amber',c:'mixed',
+   p:'Diversify country exposure; staged entry; local partnerships essential.',
+   n:'Brazil, Colombia, Peru elections 2026. USMCA renegotiation July 2026 is material Mexico risk. Multi-alignment posture (US, EU, China, BRICS).'},
+  {id:'af', l:'Africa',          sub:'Sub-Saharan & North',  g:'red',  f:'red',  r:'amber',c:'red',
+   p:'Long-term play; development-finance alignment required.',
+   n:'Record LMIC external debt. AfSA accelerating toward operational regulator. 12–24 month window to establish positioning before licensing hardens.'},
+];
+
+const CL=[
+  {sig:'US–China strategic rivalry',  g:'red',  f:'amber',r:'red',   nc:'net-r',
+   net:'Technology securitization accelerates. Nov–Dec 2026 tariff exclusion expiry = highest-impact binary risk event in H2 2026.'},
+  {sig:'Sovereign debt stress',        g:'amber',f:'red',  r:'amber',nc:'net-a',
+   net:'Capex caution in emerging markets. DFI co-investment required. Frontier market refinancing risk acute through 2027.'},
+  {sig:'Sanctions expansion',          g:'red',  f:'amber',r:'red',   nc:'net-r',
+   net:'Optical, AI, quantum, autonomous systems face overlapping multi-jurisdiction controls simultaneously. Compliance burden structurally elevated.'},
+  {sig:'Industrial policy surge',      g:'amber',f:'amber',r:'green', nc:'net-g',
+   net:'Incentive-driven localization creates capital efficiency opportunity. US, EU, GCC, India all deploying subsidies for compliant allied-nation vendors.'},
+  {sig:'Trade fragmentation',          g:'red',  f:'amber',r:'amber', nc:'net-a',
+   net:'Supply chain diversification from China to SEA/India/Mexico required. 18,000+ new discriminatory measures since 2020.'},
+  {sig:'WRC-27 Shanghai (2027)',        g:'amber',f:'amber',r:'red',   nc:'net-r',
+   net:'~80% of WRC-27 agenda is space-related. Spectrum outcomes shape LEO, FSO, and hybrid deployment for a decade.'},
+];
+
+const TP=[
+  {id:'rf',    l:'LEO RF Constellations',       num:'01',
+   sens:'Spectrum allocation, ITU filings, national licensing, export controls, WRC-27 preparation, mega-constellation sustainability scrutiny.',
+   exp:'China 🔴, US–China cross-border regimes 🔴, sanctions-heavy markets 🔴. FCC TT&C NPRM (Mar 26 Open Meeting).',
+   opp:'APAC Advanced 🟢, North America 🟡 (defense procurement), GCC 🟡 (sovereign alignment).',
+   impl:'Spectrum and dual-use scrutiny are primary constraints. WRC-27 is the defining regulatory event for LEO operators. Regulatory-forward posture required.'},
+  {id:'fso',   l:'Optical / FSO Architectures', num:'02',
+   sens:'Space traffic management, optical interference standards, ITAR/EAR dual-use controls, sovereign data requirements, CMMC Level 2.',
+   exp:'US Gov/defense 🟡🔴 (tightening dual-use controls). No jurisdiction actively restricting optical/FSO.',
+   opp:'Singapore / APAC Advanced 🟢, EU secure infrastructure 🟡 (ESA GEO optical record), GCC smart-infrastructure 🟡, Africa/LATAM last-mile 🟡.',
+   impl:'Strongest structural tailwind across all three regulatory layers. The 2026–2027 regulatory influence window is open now. Architectural advantage over LEO RF is both technical and regulatory.'},
+  {id:'hybrid',l:'Hybrid RF + Optical Systems',  num:'03',
+   sens:'Dual compliance (spectrum + optical safety), export controls on both component types, interoperability mandates, evolving ITU hybrid treatment in WRC-27.',
+   exp:'Emerging markets with weak regulatory harmonization 🔴 — dual compliance adds cost and complexity.',
+   opp:'Balanced 🟡 across most advanced economies. Best resilience architecture against technology-specific regulatory tightening.',
+   impl:'Default architecture in managed expansion (🟡) regions. Highest regulatory coordination burden but strongest posture against divergent regulatory outcomes.'},
+  {id:'ai',    l:'AI Overlay',                   num:'04',
+   sens:'EU AI Act enforcement, US export controls on AI compute hardware, defense prioritization, data sovereignty requirements, China state control.',
+   exp:'China 🔴 — restricted foreign participation. EU/US 🟡 — compliance cost elevated but incentives available.',
+   opp:'Singapore 🟢 (pro-innovation NSAS), US 🟡 (DARPA/DoD funding), EU 🟡 (compliance = competitive moat), GCC/India 🟡 (industrial policy).',
+   impl:'AI-enabled connectivity must map simultaneously to data sovereignty, export controls, and defense alignment. Concentrate in incentive-friendly jurisdictions Year 1; scale Year 2.'},
+  {id:'quantum',l:'Quantum (QKD, Timing, Encryption)',num:'05',
+   sens:'US BIS and EU export controls 🔴, defense classification environments 🔴, allied-nation industrial policy programs 🟢.',
+   exp:'Defense and government environments in virtually all jurisdictions. QKD, quantum timing, and encryption hardware under strict controls.',
+   opp:'US, EU, Singapore 🟢 — all have active quantum industrial policy programs with government procurement pipelines for compliant vendors.',
+   impl:'Increases both opportunity (industrial policy, premium government pricing) and risk (export controls) proportionally. Government-aligned R&D partnerships only in Year 1 for most markets.'},
+];
+
+const TZ=[
+  {z:'🟢 Acceleration',cls:'sg', rf:'High Capex — proceed',fso:'High Capex — proceed',hybrid:'Medium–High — scale',ai:'Scale + pursue incentives',quantum:'Build hubs; pursue subsidies'},
+  {z:'🟡 Managed',    cls:'sa', rf:'Medium — conditional', fso:'Medium–High (preferred)',hybrid:'Medium — staged',ai:'Compliance-led scaling',quantum:'Gov-aligned pilots only'},
+  {z:'🟡🔴 Elevated', cls:'sm', rf:'Low–Medium — restrict',fso:'Medium if spectrum constrained',hybrid:'Low — limit fixed',ai:'Selective deployment',quantum:'JV structures only'},
+  {z:'🔴 Defensive',  cls:'sr', rf:'Minimal only',         fso:'Minimal / selective',hybrid:'Avoid fixed capex',ai:'Defensive R&D only',quantum:'Avoid expansion'},
+];
+
+const CAP=[
+  {l:'APAC — Advanced',c:'green', rf:'High Capex OK',fso:'High Capex OK',hyb:'Medium–High',ai:'Scale + incentives',q:'Build hubs',str:'Prioritize. Accelerate. Anchor talent and infrastructure now. NSAS April 1, 2026 is immediate trigger.'},
+  {l:'North America',  c:'amber', rf:'Medium',fso:'Medium–High',hyb:'Medium',ai:'Compliance-led',q:'Gov-aligned only',str:'Stage-gate funding. Compliance investment precedes capex. Defense procurement pipeline is primary opportunity.'},
+  {l:'Europe (EU/UK)', c:'amber', rf:'Medium',fso:'Medium–High',hyb:'Medium',ai:'Compliance-led',q:'Gov-aligned pilots',str:'Standards compliance first. EU-aligned supply chain investment. Longer cycle planning with high retention.'},
+  {l:'APAC — Emerging',c:'amber', rf:'Low–Medium',fso:'Medium (preferred)',hyb:'Medium',ai:'Compliance-led',q:'Gov-aligned pilots',str:'Partnership-led. Milestone-gated releases. DFI co-investment for infrastructure.'},
+  {l:'Middle East (GCC)',c:'mixed',rf:'Low–Medium',fso:'Medium',hyb:'Low',ai:'Selective',q:'JV only',str:'Sovereign-aligned projects. Capital-efficient structures. Contingency planning for conflict escalation.'},
+  {l:'Latin America',  c:'mixed', rf:'Low',fso:'Medium (spectrum relief)',hyb:'Low',ai:'Selective',q:'JV structures',str:'Country-specific only. DFI-backed. USMCA renegotiation watch. No regional generalization.'},
+  {l:'Africa',         c:'red',   rf:'Minimal',fso:'Minimal/selective',hyb:'Avoid fixed',ai:'Defensive R&D',q:'Avoid',str:'DFI co-investment only. AfSA positioning. Pilot programs. Preserve liquidity and protect IP.'},
+  {l:'China',          c:'red',   rf:'Minimal',fso:'Minimal/selective',hyb:'Avoid fixed',ai:'Defensive R&D',q:'Avoid expansion',str:'Preserve optionality. No fixed capex. Compliance maintenance only. WRC-27 engagement is the exception.'},
+];
+
+const SEQ=[
+  {y:'Year 1',p:'2026 — Optionality & Positioning',items:['FSO and hybrid pilots in APAC Advanced — establish market presence before competition intensifies','NSAS Singapore engagement before April 1 — first-mover window closes within weeks','LEO RF limited to regulatory-stable markets; no new fixed capex with unresolved ITU disputes','AI concentrated in incentive-friendly jurisdictions (US, Singapore, EU with compliance architecture)','Quantum limited to R&D partnerships and government engagement in allied-nation markets','WRC-27 preparatory process engagement now — FCC Advisory Committee, CEPT, APRSAF']},
+  {y:'Year 2',p:'2027 — Scaling & Consolidation',items:['Expand acceleration zone deployments where government relationships and regulatory path are confirmed','Shift 🟡 markets to partnership-led models — reduce direct capital exposure while maintaining upside','Evaluate WRC-27 spectrum outcomes (November 2027) before any new LEO RF capex commitments','Begin selective sovereign-aligned quantum programs in markets with established government relationships','Reassess China posture after Nov–Dec 2026 tariff exclusion renewal outcomes','Scale AI in markets where Year 1 compliance architectures have been validated']},
+  {y:'Year 3',p:'2028 — Concentration or Retrenchment',items:['Double down in stable, incentive-backed markets — structural advantage compounds fastest in acceleration zones','Exit or restructure 🔴 regions where composite risk has not improved after two full quarterly cycles','Integrate AI and Quantum where regulatory clarity and government partnership depth justify investment','Rebalance toward hybrid architectures if trade fragmentation has persisted or intensified','Apply WRC-27 outcomes to recalibrate LEO RF vs FSO capex allocation across all active regions']},
+];
+
+const GR=[
+  {n:'01',t:'No RF in disputed spectrum markets',txt:'No large fixed RF deployment in regions with unresolved ITU or national spectrum disputes. WRC-27 outcomes must be clear before new LEO RF infrastructure commitments.'},
+  {n:'02',t:'No quantum export without clearance',txt:'No quantum export-sensitive expansion without full compliance clearance from US BIS and relevant allied jurisdiction authorities. Zero tolerance for inadvertent violation.'},
+  {n:'03',t:'Dual-layer stability required',txt:'Require both geopolitical and fiscal layer stability before infrastructure-heavy builds. A 🟢 regulatory signal does not override a 🔴 geopolitical or fiscal signal.'},
+  {n:'04',t:'Modular capex in volatile markets',txt:'Favor modular and software-heavy deployments in 🟡 and 🔴 regions. Capital efficiency and reversibility are risk management tools, not compromises.'},
+  {n:'05',t:'DFI co-investment required in Africa',txt:'DFI co-investment required for infrastructure deployment in Africa and high-risk frontier markets. Direct commercial deployment without DFI structuring is not appropriate.'},
+];
+
+const TRIG=[
+  {ic:'🔴',t:'Composite risk persists 2+ consecutive quarterly reviews',a:'Pause all new capex in affected region. Restructure existing commitments to variable/partnership models. Increase risk premium on remaining exposure.'},
+  {ic:'💸',t:'Sovereign debt downgrade or IMF programme failure in a target market',a:'Delay infrastructure commitments. Shift to light/variable capex only. Require DFI co-investment for any new deployment. Review government contract payment risk.'},
+  {ic:'⚠️',t:'Export control expansion covering target technology category',a:'Immediate compliance architecture review. Legal counsel engagement. Product design audit for export control applicability. Hold AI/Quantum commercial deployments pending clearance.'},
+  {ic:'🏗️',t:'Industrial policy subsidy or procurement program announced',a:'Accelerate localized build-out. Prioritize trusted vendor certification. Engage government procurement pipeline within 60 days of announcement.'},
+  {ic:'🚢',t:'Conflict escalation in GCC or maritime chokepoint region',a:'Freeze physical expansion in affected sub-regions. Activate logistics contingency plans. Increase insurance coverage. Review Red Sea/Hormuz supply chain exposure.'},
+  {ic:'📡',t:'WRC-27 agenda item materially adverse to LEO or FSO operations',a:'Immediate regulatory engagement through FCC/CEPT/APRSAF advisory process. Reassess affected technology capex timeline and architecture assumptions.'},
+  {ic:'📋',t:'USMCA renegotiation failure or adverse outcome (July 2026)',a:'Reassess North America and Latin America composite scores. Elevate Mexico-specific risk premium. Review cross-border technology supply chain dependencies.'},
+  {ic:'🇨🇳',t:'US–China tariff exclusion agreements lapse (Nov–Dec 2026)',a:'Supply chain audit for China-sourced components. Accelerate diversification to SEA/India/Mexico alternatives. Compliance review of all China-adjacent technology flows.'},
+];
+
+let aR='all',aC='all',aT='all';
+
+function buildStack(){
+  const tb=document.getElementById('sTbody'); tb.innerHTML='';
+  REG.forEach(r=>{
+    if(aR!=='all'&&r.id!==aR)return;
+    if(aC!=='all'&&r.c!==aC)return;
+    const tr=document.createElement('tr');
+    tr.title=r.n; tr.style.cursor='help';
+    tr.innerHTML=`<td><b style="font-size:12px">${r.l}</b><span class="rsub">${r.sub}</span></td>
+      <td>${s(r.g)}</td><td>${s(r.f)}</td><td>${s(r.r)}</td><td>${cs(r.c)}</td>
+      <td class="pc">${r.p}</td>`;
+    tb.appendChild(tr);
+  });
+  if(!tb.children.length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="6" style="text-align:center;padding:1.5rem;color:var(--g400)">No regions match.</td>';tb.appendChild(tr);}
+  const gd=document.getElementById('eCd'); gd.innerHTML='';
+  const show=aR==='all'?REG:REG.filter(r=>r.id===aR);
+  const fil=aC==='all'?show:show.filter(r=>r.c===aC);
+  fil.forEach(r=>{
+    const cls=r.c==='green'?'ec-g':r.c==='amber'?'ec-a':r.c==='mixed'?'ec-m':'ec-r';
+    const d=document.createElement('div'); d.className=`exec-card ${cls}`;
+    d.innerHTML=`<div class="ec-head"><h3>${CM[r.c]||r.c}</h3>${cs(r.c)}</div>
+      <div class="ec-body"><div class="ec-rname">${r.l} <span style="font-weight:400;font-size:11px;color:var(--g400)">${r.sub}</span></div>
+      <div class="ec-note" style="margin-top:6px">${r.n}</div><div class="ec-posture">${r.p}</div></div>`;
+    gd.appendChild(d);
+  });
+}
+
+function buildCL(){
+  const tb=document.getElementById('clTbody');
+  CL.forEach(cl=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-weight:600;font-size:12px">${cl.sig}</td>
+      <td>${s(cl.g)}</td><td>${s(cl.f)}</td><td>${s(cl.r)}</td>
+      <td style="text-align:left;font-size:11px;line-height:1.5"><span class="${cl.nc}">${cl.net}</span></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function buildTech(){
+  const tb=document.getElementById('tTbody'); tb.innerHTML='';
+  const cols=['rf','fso','hybrid','ai','quantum'];
+  TZ.forEach(z=>{
+    const tr=document.createElement('tr');
+    const cells=cols.map(c=>{
+      if(aT!=='all'&&aT!==c) return`<td style="color:var(--g300);text-align:left">—</td>`;
+      return`<td style="font-size:11px;color:var(--g600);text-align:left">${z[c]}</td>`;
+    }).join('');
+    tr.innerHTML=`<td><span class="sig ${z.cls}">${z.z}</span></td>${cells}`;
+    tb.appendChild(tr);
+  });
+  const gd=document.getElementById('tCd'); gd.innerHTML='';
+  const show=aT==='all'?TP:TP.filter(t=>t.id===aT);
+  show.forEach(t=>{
+    const d=document.createElement('div'); d.className='tech-card';
+    d.innerHTML=`<div class="tech-head"><h3>${t.l}</h3><span class="num">${t.num}</span></div>
+      <div class="tech-body">
+        <div class="t-row"><span class="t-lbl">Sensitivity</span><span class="t-val">${t.sens}</span></div>
+        <div class="t-row"><span class="t-lbl">Exposure</span><span class="t-val">${t.exp}</span></div>
+        <div class="t-row"><span class="t-lbl">Opportunity</span><span class="t-val">${t.opp}</span></div>
+        <div class="t-impl">${t.impl}</div>
+      </div>`;
+    gd.appendChild(d);
+  });
+}
+
+function buildCap(){
+  const tb=document.getElementById('capTbody');
+  CAP.forEach(r=>{
+    const[dc,sc]=SM[r.c]||SM.amber;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-size:12px;font-weight:600">${r.l}</td>
+      <td><span class="sig ${sc}"><span class="dot ${dc}"></span>${CM[r.c]||r.c}</span></td>
+      <td style="font-size:11px;color:var(--g600);text-align:left">${r.rf}</td>
+      <td style="font-size:11px;color:var(--g600);text-align:left">${r.fso}</td>
+      <td style="font-size:11px;color:var(--g600);text-align:left">${r.hyb}</td>
+      <td style="font-size:11px;color:var(--g600);text-align:left">${r.ai}</td>
+      <td style="font-size:11px;color:var(--g600);text-align:left">${r.q}</td>
+      <td class="pc">${r.str}</td>`;
+    tb.appendChild(tr);
+  });
+  const sg=document.getElementById('seqGd');
+  SEQ.forEach(y=>{
+    const d=document.createElement('div'); d.className='seq-card';
+    d.innerHTML=`<div class="seq-head"><h3>${y.y}</h3><p>${y.p}</p></div>
+      <div class="seq-body">${y.items.map(i=>`<div class="seq-item">${i}</div>`).join('')}</div>`;
+    sg.appendChild(d);
+  });
+  const gg=document.getElementById('grGd');
+  GR.forEach(g=>{
+    const d=document.createElement('div'); d.className='gr-card';
+    d.innerHTML=`<div class="gr-num">${g.n}</div><div class="gr-title">${g.t}</div><div class="gr-text">${g.txt}</div>`;
+    gg.appendChild(d);
+  });
+}
+
+function buildTrig(){
+  const list=document.getElementById('trigList');
+  TRIG.forEach(t=>{
+    const d=document.createElement('div'); d.className='trig-item';
+    d.innerHTML=`<div class="trig-icon">${t.ic}</div>
+      <div class="trig-content"><h4>${t.t}</h4><p>${t.a}</p></div>`;
+    list.appendChild(d);
+  });
+}
+
+function setupFilter(gId,cb){
+  document.getElementById(gId).querySelectorAll('.pill').forEach(p=>{
+    p.addEventListener('click',()=>{
+      document.getElementById(gId).querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));
+      p.classList.add('on'); cb(p.dataset.val);
+    });
+  });
+}
+setupFilter('rF',v=>{aR=v;buildStack();});
+setupFilter('cF',v=>{aC=v;buildStack();});
+setupFilter('tF',v=>{aT=v;buildTech();});
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));
+    tab.classList.add('on');
+    document.getElementById('tab-'+tab.dataset.tab).classList.add('on');
+  });
+});
+
+buildStack(); buildCL(); buildTech(); buildCap(); buildTrig();
+</script>
+</body>
+</html>
